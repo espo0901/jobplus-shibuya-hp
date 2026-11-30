@@ -54,7 +54,7 @@ jQuery(document).ready(function($){
     /*=================================================
     スムーススクロール
     ===================================================*/
-    // 吹き出しのCTAはハッシュと固定メニュー用のCSS余白を使う。
+    // 既存ナビと吹き出しCTAには別のスクロール処理を適用する。
     $('a[href^="#"]').not('.p-mainvisual__bubble-link').click(function(event){
         event.preventDefault(); // デフォルトの動作（ページジャンプ）を防ぐ
 
@@ -63,6 +63,23 @@ jQuery(document).ready(function($){
         let position = target.offset().top;
         $("html, body").animate({scrollTop:position}, 600, "swing");
     })
+
+    // 吹き出しCTAだけ、着地点のCSS余白・URL・キーボードフォーカスを維持する。
+    $('.p-mainvisual__bubble-link').on('click', function(event){
+        if (event.isDefaultPrevented() || event.ctrlKey || event.metaKey ||
+            event.shiftKey || event.altKey || event.button > 0) return;
+
+        const hash = this.hash;
+        const target = document.getElementById(hash.slice(1));
+        if (!target) return;
+
+        event.preventDefault();
+        if (window.location.hash !== hash) window.history.pushState(null, '', hash);
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
 
     /*=================================================
     ハンバーガーメニュー on-off スマホ用
