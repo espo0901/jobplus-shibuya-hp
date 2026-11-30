@@ -2,8 +2,8 @@
   section-mainvisual
 ======================================== */
 .p-mainvisual {
-  padding: var(--space-m);
-　min-height: 100svh;
+   padding: var(--space-m);
+  　min-height: 100svh;
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -81,11 +81,11 @@
   padding: 0.375rem 0.625rem;
   border-radius: var(--radius-sm);
   background: var(--bubble-accent);
-  color: var(--bubble-link-text);
+  color: var(--color-card-bg);
 }
 
 .p-mainvisual__bubble-link:hover {
-  text-decoration: underline;
+  /* アンダーラインではなく少し大きくするなどのUXにしたい */
 }
 
 .p-mainvisual__bubble-link:focus-visible {
@@ -117,7 +117,6 @@
     container-type: inline-size;
     padding-top: 9%;
     border-radius: var(--radius-lg);
-    background: #e9e6e0;
   }
 
   .p-mainvisual__stage .p-mainvisual__image {
@@ -177,10 +176,14 @@
   }
 
   .p-mainvisual__bubble--visits .p-mainvisual__bubble-copy {
-    font: 700 clamp(1.125rem, 2cqi, 1.5rem)/1.35 "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    font:
+      700 clamp(1.125rem, 2cqi, 1.5rem)/1.35 "Noto Sans JP",
+      "Noto Sans CJK JP",
+      sans-serif;
   }
 
-  .p-mainvisual__bubble--employment :is(.p-mainvisual__bubble-title, .p-mainvisual__bubble-copy) {
+  .p-mainvisual__bubble--employment
+    :is(.p-mainvisual__bubble-title, .p-mainvisual__bubble-copy) {
     font-size: clamp(1.0625rem, 1.78cqi, 1.375rem);
     line-height: 1.35;
     text-wrap: balance;
@@ -195,7 +198,10 @@
     padding: 0 1.8cqi;
     border-radius: 999px;
     background: none;
-    font: 700 var(--bubble-cta-size)/1.35 "Noto Sans JP", "Noto Sans CJK JP", sans-serif;
+    font:
+      700 var(--bubble-cta-size)/1.35 "Noto Sans JP",
+      "Noto Sans CJK JP",
+      sans-serif;
   }
 
   /* The visible pill can stay slimmer than the actual focusable link. */
@@ -326,12 +332,12 @@
   PC: カードを画像に少し食い込ませる
 ======================================== */
 @media screen and (min-width: 768px) {
-	.p-mainvisual__message {
-		position: relative;
-		z-index: 1;
-		margin-top: clamp(-8rem, -15vw, -5rem);
-		width: min(92%, 62rem);
-	}
+  .p-mainvisual__message {
+    position: relative;
+    z-index: 1;
+    margin-top: clamp(-8rem, -15vw, -5rem);
+    width: min(92%, 62rem);
+  }
 }
 
 .p-mainvisual__lead {
@@ -599,7 +605,7 @@
 /* ========================================
   section-company
 ======================================== */
-.p-company__lead{
+.p-company__lead {
   text-align: center;
 }
 
