@@ -70,3 +70,7 @@
     Copyright &copy; <?= date('Y'); ?> ジョブぷらす渋谷
   </p>
 </footer>
+
+<?php wp_footer(); ?>
+</body>
+</html>
