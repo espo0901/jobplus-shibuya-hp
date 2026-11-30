@@ -77,6 +77,7 @@
 }
 
 .p-mainvisual__bubble-link {
+  position: relative;
   display: block;
   align-content: center;
   min-height: 2.75rem;
@@ -84,19 +85,41 @@
   padding: 0.375rem 0.625rem;
   border-radius: var(--radius-sm);
   background: var(--bubble-cta, var(--bubble-accent));
+  box-shadow: var(--bubble-cta-shadow, none);
   color: #fff;
   font-size: var(--bubble-cta-size, inherit);
 }
 
 @media (forced-colors: none) {
+  .p-mainvisual__bubble-link {
+    --bubble-cta-shadow: 0.3125rem 0.3125rem 0 #373434;
+  }
+
   @media (hover: hover) {
     .p-mainvisual__bubble-link:hover {
-      filter: brightness(0.94);
+      --bubble-cta-shadow: none;
+      --bubble-cta-offset: 0.25rem;
+      --bubble-cta-hover-hit: "";
     }
   }
 
   .p-mainvisual__bubble-link:active {
-    filter: brightness(0.88);
+    --bubble-cta-shadow: none;
+    --bubble-cta-offset: 0.25rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .p-mainvisual__bubble-link {
+      transform: translate(var(--bubble-cta-offset, 0), var(--bubble-cta-offset, 0));
+      transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+    }
+
+    /* 移動前の端にポインターがあっても、ホバーを維持する。 */
+    .p-mainvisual__bubble-link::after {
+      position: absolute;
+      inset: -0.25rem 0 0 -0.25rem;
+      content: var(--bubble-cta-hover-hit, none);
+    }
   }
 }
 
@@ -201,7 +224,6 @@
   }
 
   .p-mainvisual__bubble-link {
-    position: relative;
     isolation: isolate;
     max-width: 100%;
     min-height: 2.75rem;
@@ -209,6 +231,7 @@
     padding: 0 1.8cqi;
     border-radius: 999px;
     background: none;
+    box-shadow: none;
     font:
       700 var(--bubble-cta-size)/1.35 "Noto Sans JP",
       "Noto Sans CJK JP",
@@ -223,8 +246,15 @@
     height: var(--bubble-cta-height);
     border-radius: inherit;
     background: var(--bubble-cta);
+    box-shadow: var(--bubble-cta-shadow, none);
     transform: translateY(-50%);
     content: "";
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    .p-mainvisual__bubble-link::before {
+      transition: box-shadow 0.3s ease-in-out;
+    }
   }
 
   .p-mainvisual__bubble-arrow {
