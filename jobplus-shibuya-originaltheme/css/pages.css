@@ -411,6 +411,10 @@
   scroll-margin-top: 5.75rem;
 }
 
+.p-about :is(#A-gata, #state, #choice) > .c-section-title > .c-section-title__text {
+  font-size: calc(var(--fs-md) + 0.2rem);
+}
+
 /* AOSが読み込まれないときも、アンカー先は表示する。 */
 .p-about__inner[data-aos]:not(.aos-init),
 .p-about :is(#A-gata, #state, #choice)[data-aos]:not(.aos-init) {
@@ -614,6 +618,20 @@
 
 .p-employment-results__metrics dd span {
   font-size: var(--fs-sm);
+}
+
+/* 小さい画面でも注記を詰めすぎず、数値の幅内に収める。 */
+.p-employment-results__metrics .p-employment-results__retention {
+  font-size: max(3rem, var(--fs-xl));
+}
+
+.p-employment-results__retention-note {
+  display: block;
+  margin-block-start: 0.125rem;
+  color: var(--color-text);
+  font-family: sans-serif;
+  font-size: 0.625rem;
+  line-height: 1.4;
 }
 
 .p-employment-results__industries-title {

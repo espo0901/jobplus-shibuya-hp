@@ -24,7 +24,10 @@ $employment_industries = ['人材関連事業', 'IT', 'メディア事業', '情
 					</div>
 					<div>
 						<dt>定着率</dt>
-						<dd><?= esc_html((string) $result['retention']); ?><span>%</span></dd>
+						<dd class="p-employment-results__retention">
+							<?= esc_html((string) $result['retention']); ?><span>%</span>
+							<small class="p-employment-results__retention-note">（入社６ヶ月時点）</small>
+						</dd>
 					</div>
 				</dl>
 			</div>
