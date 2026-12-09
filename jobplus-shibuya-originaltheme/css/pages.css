@@ -406,6 +406,18 @@
 /* ========================================
   section-about
 ======================================== */
+/* 3サービスの着地点。固定メニューの下に見出しと鳥を表示する。 */
+.p-about :is(#A-gata, #state, #choice) {
+  scroll-margin-top: 5.75rem;
+}
+
+/* AOSが読み込まれないときも、アンカー先は表示する。 */
+.p-about__inner[data-aos]:not(.aos-init),
+.p-about :is(#A-gata, #state, #choice)[data-aos]:not(.aos-init) {
+  opacity: 1;
+  transform: none;
+}
+
 .p-about {
   overflow-x: hidden;
 }

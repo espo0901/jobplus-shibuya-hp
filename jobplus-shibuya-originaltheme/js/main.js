@@ -54,8 +54,11 @@ jQuery(document).ready(function($){
     /*=================================================
     スムーススクロール
     ===================================================*/
-    // 既存ナビと吹き出しCTAには別のスクロール処理を適用する。
-    $('a[href^="#"]').not('.p-mainvisual__bubble-link').click(function(event){
+    const serviceButtonSelector = '.p-mainvisual__buttons .c-service-button';
+    const anchoredCtaSelector = '.p-mainvisual__bubble-link, ' + serviceButtonSelector;
+
+    // 補正対象のCTAを除き、既存ナビのスクロール処理を維持する。
+    $('a[href^="#"]').not(anchoredCtaSelector).click(function(event){
         event.preventDefault(); // デフォルトの動作（ページジャンプ）を防ぐ
 
         let href = $(this).attr("href");
@@ -64,8 +67,8 @@ jQuery(document).ready(function($){
         $("html, body").animate({scrollTop:position}, 600, "swing");
     })
 
-    // 吹き出しCTAだけ、着地点のCSS余白・URL・キーボードフォーカスを維持する。
-    $('.p-mainvisual__bubble-link').on('click', function(event){
+    // 吹き出しと3サービスのCTAでURLとキーボードフォーカスを維持する。
+    $(anchoredCtaSelector).on('click', function(event){
         if (event.isDefaultPrevented() || event.ctrlKey || event.metaKey ||
             event.shiftKey || event.altKey || event.button > 0) return;
 
@@ -78,7 +81,21 @@ jQuery(document).ready(function($){
         if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
         target.focus({ preventScroll: true });
         const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        target.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
+        const behavior = reduceMotion ? 'instant' : 'smooth';
+
+        if (this.matches(serviceButtonSelector)) {
+            // AOSの親要素が移動中でも、変形を含まないレイアウト上の座標へ移動する。
+            let top = target.offsetTop;
+            for (let parent = target.offsetParent; parent; parent = parent.offsetParent) {
+                top += parent.offsetTop + parent.clientTop;
+            }
+            const margin = parseFloat(getComputedStyle(target).scrollMarginTop);
+            $('html, body').stop(true);
+            window.scrollTo({ top: top - margin, behavior });
+            return;
+        }
+
+        target.scrollIntoView({ behavior });
     });
 
     /*=================================================
