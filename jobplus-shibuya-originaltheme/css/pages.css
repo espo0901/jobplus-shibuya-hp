@@ -412,7 +412,7 @@
 }
 
 .p-about :is(#A-gata, #state, #choice) > .c-section-title > .c-section-title__text {
-  font-size: calc(var(--fs-md) + 0.2rem);
+  font-size: min(var(--fs-xl), 8vw);
 }
 
 /* AOSが読み込まれないときも、アンカー先は表示する。 */
