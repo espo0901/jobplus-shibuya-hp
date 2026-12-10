@@ -193,7 +193,8 @@
     --bubble-accent: #1b7fb8;
     --bubble-angle: -2deg;
     --bubble-tail-start: 71%;
-    --bubble-tail-lift: 0.5rem;
+    --bubble-tail-lift: 0.6875rem;
+    --bubble-tail-transform: skewY(-18deg);
     --bubble-cta: #1674a8;
     --bubble-cta-height: clamp(2.125rem, 3.33cqi, 2.5rem);
     --bubble-cta-size: clamp(0.875rem, 1.35cqi, 1.0625rem);
@@ -307,6 +308,7 @@
     border-style: solid;
     content: "";
     pointer-events: none;
+    transform: var(--bubble-tail-transform, none);
   }
 
   .p-mainvisual__bubble::before {
