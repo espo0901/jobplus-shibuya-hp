@@ -196,8 +196,10 @@
     --bubble-tail-lift: 0.6875rem;
     --bubble-tail-transform: skewY(-18deg);
     --bubble-cta: #1674a8;
-    --bubble-cta-height: clamp(2.125rem, 3.33cqi, 2.5rem);
-    --bubble-cta-size: clamp(0.875rem, 1.35cqi, 1.0625rem);
+    --bubble-cta-height: clamp(2.625rem, 3.67cqi, 2.75rem);
+    --bubble-cta-size: clamp(0.9375rem, 1.4cqi, 1.0625rem);
+    --bubble-cta-min-width: 13.5rem;
+    --bubble-cta-padding: 2.35cqi;
     inset-block-start: 6.4%;
     inset-inline-end: 1.4%;
     width: 40.5%;
@@ -227,9 +229,10 @@
   .p-mainvisual__bubble-link {
     isolation: isolate;
     max-width: 100%;
+    min-width: var(--bubble-cta-min-width, 0);
     min-height: 2.75rem;
     margin-top: 0.4cqi;
-    padding: 0 1.8cqi;
+    padding: 0 var(--bubble-cta-padding, 1.8cqi);
     border-radius: 999px;
     background: none;
     box-shadow: none;
