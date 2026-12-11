@@ -7,7 +7,7 @@
 			<dt>事業所名</dt><dd>ジョブぷらす渋谷</dd>
 			<dt>住所</dt><dd>東京都渋谷区初台1-49-1<br>第30田中ビル4階</dd>
             <dt>電話番号</dt><dd>03-6276-1312</dd>
-            <dt>メールアドレス</dt><dd>a.jobplusshibuya@gmail.com</dd>
+            <dt class="c-company-info__mail-label"><span>メール</span><span>アドレス</span></dt><dd class="c-company-info__mail-value">a.jobplusshibuya@gmail.com</dd>
             <dt>営業時間</dt><dd>9:00～17:00</dd>
             <dt>休業日</dt><dd>日・祝日・夏季休暇・年末年始<br><span>（土曜日は会社カレンダーにより休業します）</span></dd>
         </dl> 

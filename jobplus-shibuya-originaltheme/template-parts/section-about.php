@@ -18,7 +18,7 @@ $about_assets = [
 			">
 			<h1 class="p-about__hero-title">
 				<span class="p-about__hero-title-text c-underline-2">
-					働くことへの不安がある<br>ジョブぷらす渋谷にお任せください！
+					働くことへの不安がある<br>ジョブぷらす渋谷に<span class="p-about__hero-title-phrase">お任せください！</span>
 				</span>
 			</h1>
 		</header>
