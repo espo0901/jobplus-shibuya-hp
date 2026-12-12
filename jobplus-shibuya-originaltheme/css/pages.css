@@ -242,6 +242,11 @@
       sans-serif;
   }
 
+  /* CTA全体を下げ、ホバーの押し込みと他の要素の配置を維持する。 */
+  .p-mainvisual__bubble--employment .p-mainvisual__bubble-link {
+    inset-block-start: 0.5rem;
+  }
+
   /* The visible pill can stay slimmer than the actual focusable link. */
   .p-mainvisual__bubble-link::before {
     position: absolute;
