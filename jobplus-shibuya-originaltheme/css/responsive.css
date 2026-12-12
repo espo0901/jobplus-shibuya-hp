@@ -43,6 +43,8 @@
 	.p-about__hero-lead {
 		font-size: var(--fs-sm);
 		line-height: 1.8;
+		text-align: left;
+		text-wrap: pretty;
 	}
 
 	.p-about__hero-button {
