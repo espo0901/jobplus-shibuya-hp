@@ -47,6 +47,19 @@
 		text-wrap: pretty;
 	}
 
+	.p-about__hero-lead-ending {
+		display: inline-block;
+		max-inline-size: 100%;
+	}
+
+	.p-about__hero-lead-together {
+		white-space: nowrap;
+	}
+
+	.p-employment-results__metrics .p-employment-results__hires {
+		font-size: var(--employment-results-retention-size);
+	}
+
 	.p-about__hero-button {
 		max-width: 100%;
 		font-size: var(--fs-sm);

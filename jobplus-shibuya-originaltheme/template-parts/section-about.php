@@ -35,9 +35,9 @@ $about_assets = [
 				<p class="p-about__hero-lead">
 					「はたらく」が、ちょっと楽しくなるジョブぷらす渋谷。<br>
 					経験がなくても、ブランクがあっても大丈夫。<br>
-					あなたの“はたらきたい”を一緒にサポートします。<br>
+					あなたの“はたらきたい”を<span class="p-about__hero-lead-ending"><span class="p-about__hero-lead-together">一緒に</span>サポートします。</span><br>
 					今日の小さな成功が、明日の自信に。<br>
-					成長を感じられるジョブぷらす渋谷で、一緒に働いてみませんか？
+					成長を感じられるジョブぷらす渋谷で、<span class="p-about__hero-lead-together">一緒に</span>働いてみませんか？
 				</p>
 			</div>
 

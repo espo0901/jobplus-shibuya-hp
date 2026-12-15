@@ -20,7 +20,7 @@ $employment_industries = ['人材関連事業', 'IT', 'メディア事業', '情
 				<dl class="p-employment-results__metrics">
 					<div>
 						<dt>一般就職者数</dt>
-						<dd><?= esc_html((string) $result['hires']); ?><span>名</span></dd>
+						<dd class="p-employment-results__hires"><?= esc_html((string) $result['hires']); ?><span>名</span></dd>
 					</div>
 					<div>
 						<dt>定着率</dt>
