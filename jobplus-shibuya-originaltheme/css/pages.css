@@ -609,6 +609,7 @@
 }
 
 .p-employment-results__metrics {
+  --employment-results-retention-size: max(3rem, var(--fs-xl));
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: var(--space-m) var(--space-s);
@@ -632,7 +633,7 @@
 
 /* 小さい画面でも注記を詰めすぎず、数値の幅内に収める。 */
 .p-employment-results__metrics .p-employment-results__retention {
-  font-size: max(3rem, var(--fs-xl));
+  font-size: var(--employment-results-retention-size);
 }
 
 .p-employment-results__retention-note {
