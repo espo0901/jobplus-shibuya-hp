@@ -52,6 +52,10 @@
 		max-inline-size: 100%;
 	}
 
+	.p-about__hero-lead-success {
+		letter-spacing: -0.01em;
+	}
+
 	.p-about__hero-lead-together {
 		white-space: nowrap;
 	}
@@ -73,6 +77,26 @@
 
 	.c-company-info__mail-value {
 		overflow-wrap: anywhere;
+	}
+
+	/* 紹介文は元の区切りごとに行の長さを揃える。 */
+	.p-business__intro-line {
+		display: inline-block;
+		max-inline-size: 100%;
+		text-wrap: balance;
+	}
+
+	.p-business__intro-phrase {
+		white-space: nowrap;
+	}
+
+	.c-office-profile .c-footer-logo {
+		gap: 0.75rem;
+	}
+
+	.c-office-profile__name {
+		font-size: clamp(1.25rem, 7vw, var(--fs-lg));
+		white-space: nowrap;
 	}
 
 	/* 風船だけは個別調整 */
