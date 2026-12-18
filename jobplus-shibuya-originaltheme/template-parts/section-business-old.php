@@ -8,18 +8,18 @@
         <div class="c-box-info u-flex">
             <img src="<?= get_theme_file_uri('/img/バンザイ(修正).png'); ?>" alt="支援のポイント">
             <p>
-				「働いてみたいけど、自信がない」<br>
+				<span class="p-business__intro-phrase">「働いてみたいけど、</span><span class="p-business__intro-phrase">自信がない」</span><br>
 				「職場の人間関係が不安…」<br>
-				「しばらく働いていなかったから、ちゃんと続けられるか心配」<br><br>
-				ジョブぷらす渋谷は、障がいや体調の不安があっても、支援を受けながら“はたらく”ことにチャレンジできる場所です。
+				<span class="p-business__intro-line">「しばらく働いていなかったから、ちゃんと続けられるか心配」</span><br><br>
+				<span class="p-business__intro-line">ジョブぷらす渋谷は、障がいや体調の不安があっても、支援を受けながら“はたらく”ことにチャレンジできる場所です。</span>
 			</p>
             <p class="c-paragraph">
-                ジョブぷらす渋谷では、実際の職場のようにお仕事をしながら、生活リズムを整えたり、働くための力を少しずつ身につけていきます。<br>
-				得意なことも、ペースも違って大丈夫。
-                ひとりひとりに合わせたサポートで、「できた！」を積み重ねていけるように支えていきます。<br><br>
-				そして、ゆくゆくは一般就労へ──。<br>
-				あなたの「その先」につながる、ジョブぷらす渋谷。<br>
-				まずは、お気軽にお問い合わせください。<br>
+                <span class="p-business__intro-line">ジョブぷらす渋谷では、実際の職場のようにお仕事をしながら、生活リズムを整えたり、働くための力を少しずつ身につけていきます。</span><br>
+				<span class="p-business__intro-line">得意なことも、ペースも違って大丈夫。
+                ひとりひとりに合わせたサポートで、「できた！」を積み重ねていけるように支えていきます。</span><br><br>
+				<span class="p-business__intro-line">そして、ゆくゆくは一般就労へ──。</span><br>
+				<span class="p-business__intro-line">あなたの「その先」につながる、ジョブぷらす渋谷。</span><br>
+				まずは、お気軽に<span class="p-business__intro-phrase">お問い合わせください。</span><br>
             </p>
         </div>
 
