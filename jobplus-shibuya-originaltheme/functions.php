@@ -10,7 +10,9 @@ function custom_theme_enqueue_scripts() {
     
     wp_enqueue_script('jquery');
     wp_enqueue_script('aos-js', 'https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js', array('jquery'), '2.3.4', true);
-    wp_enqueue_script('main', get_template_directory_uri() . '/js/main.js', array('jquery', 'aos-js'), true);
+    // 旧リダイレクトを持つブラウザーキャッシュを更新する。
+    $main_js_version = (string) filemtime(get_theme_file_path('js/main.js'));
+    wp_enqueue_script('main', get_template_directory_uri() . '/js/main.js', array('jquery', 'aos-js'), $main_js_version);
 }
 add_action('wp_enqueue_scripts', 'custom_theme_enqueue_scripts');
 

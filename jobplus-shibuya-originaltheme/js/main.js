@@ -127,11 +127,4 @@ jQuery(document).ready(function($){
             } else {
                 $($nav).removeClass(isMenuOpen);
     }}
-
-    /*=================================================
-    コンタクトフォーム7のフォーム送信成功後にサンクスページに飛ばす
-    ===================================================*/
-    $(document).on('wpcf7mailsent', function(event) {
-        window.location.href = "/thanks";
-    });
 })
