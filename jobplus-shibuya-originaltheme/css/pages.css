@@ -775,3 +775,10 @@
     padding-block-start: calc(2.5rem + 2 * var(--space-s) + var(--space-m));
   }
 }
+
+@media screen and (min-width: 601px) and (max-width: 1024px) {
+  .p-standard-page {
+    /* 固定ナビの文字が2行になる幅でも見出しに重ねない。 */
+    padding-block-start: calc(5.25rem + var(--space-m));
+  }
+}
