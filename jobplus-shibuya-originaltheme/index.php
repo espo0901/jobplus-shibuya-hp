@@ -1,23 +1,37 @@
 <?php get_header(); ?>
 
-<main>
-  <h2 style="text-align: center;">これは「index.php」です。</h2>
+<main class="l-container p-standard-page">
+  <?php if (is_singular()) : ?>
+    <?php while (have_posts()) : the_post(); ?>
+      <article <?php post_class('p-standard-page__entry'); ?>>
+        <h1><?php the_title(); ?></h1>
+        <?php the_content(); ?>
+        <?php wp_link_pages(); ?>
+      </article>
+    <?php endwhile; ?>
+  <?php else : ?>
+    <h1>
+      <?php if (is_search()) : ?>
+        検索結果：<?php echo esc_html(get_search_query(false)); ?>
+      <?php elseif (is_archive()) : ?>
+        <?php the_archive_title(); ?>
+      <?php else : ?>
+        投稿一覧
+      <?php endif; ?>
+    </h1>
 
-  <div style="padding-left: 2.5rem;">
-    <h3>上にあるほど優先順位が高い</h3>
-    <ul>
-      <li>front-page.php:フロントページ。サイトのトップページ出力</li>
-      <li>home.php:ブログの一覧ページを出力</li>
-      <li>page.php:固定ページ。それぞれの固定ページ出力</li>
-      <li>single.php:投稿。それぞれの投稿ページ出力</li>
-      <li>date.php:日付。日付ごとのページ出力</li>
-      <li>category.php:カテゴリー。カテゴリーごとの一覧ページ出力</li>
-      <li>search.php:検索結果。検索結果ページ出力</li>
-      <li>404.php:404(Not Found)。404エラー(Not Found)ページを出力</li>
-      <li>index.php:テーマの必須ファイル。他に適切なテンプレートが存在しない場合に最終的に使用される最も汎用的なテンプレートファイル</li>
-    </ul>
-  </div>
-
+    <?php if (have_posts()) : ?>
+      <?php while (have_posts()) : the_post(); ?>
+        <article <?php post_class('p-standard-page__entry'); ?>>
+          <h2><a href="<?php echo esc_url(get_permalink()); ?>"><?php the_title(); ?></a></h2>
+          <?php the_excerpt(); ?>
+        </article>
+      <?php endwhile; ?>
+      <?php the_posts_pagination(); ?>
+    <?php else : ?>
+      <p>該当する投稿はありません。</p>
+    <?php endif; ?>
+  <?php endif; ?>
 </main>
 
 <?php get_footer(); ?>
